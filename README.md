@@ -8,6 +8,17 @@ Postmark is free and always will be. If it has made your vault a nicer place to 
 
 <a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
 
+![A sealed letter](./images/sealed.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Sealing a note**
+
+![The seal dialog](./images/seal-dialog.png)
+
+</details>
+
 ## How it works
 
 1. **Write.** Run **Write a letter to your future self** from the command palette, or open any note you like.

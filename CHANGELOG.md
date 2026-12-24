@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to Postmark are recorded here. Versions follow
+[semantic versioning](https://semver.org); each version is a git tag and a
+GitHub release.
+
+## Unreleased — 1.0.0
+
+First version.
+
+- Seal any note until a date, through a command or the `sealed-until`
+  property. Dates can carry a time.
+- A sealed note shows as an envelope: a wax seal with a monogram, a
+  cancellation stamp with the opening date, and a countdown. Its text is
+  hidden in the reading view, Live Preview, embeds and hover previews.
+- A notice when a letter arrives, and **Break the seal** to open it, with a
+  crack-and-open animation (off under reduced motion, or in settings).
+- **Open this letter early…**, with a confirmation.
+- **Write a letter to your future self**, which starts a dated letter in a
+  letters folder.
+- **Show letters**, a searchable list of every letter, also on the ribbon.
+- Seals and countdowns in the file explorer.
+- Wax colours (crimson, burgundy, gold, forest green, navy, black, theme
+  accent) and a monogram setting.
+- `--postmark-*` variables and data attributes for themes to style.

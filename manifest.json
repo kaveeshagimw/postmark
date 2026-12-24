@@ -1,0 +1,11 @@
+{
+  "id": "postmark",
+  "name": "Postmark",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Seal a note with wax until a date you choose. Until then it's an envelope you can't read; on the day, a letter arrives and you break the seal.",
+  "author": "Kaveesha",
+  "authorUrl": "https://github.com/kaveeshagimw",
+  "fundingUrl": "https://buymeacoffee.com/kaveeshaonobsidian",
+  "isDesktopOnly": false
+}

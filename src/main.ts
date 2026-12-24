@@ -1,6 +1,6 @@
-import { debounce, MarkdownView, moment, normalizePath, Notice, Plugin, TFile } from "obsidian";
+import { debounce, MarkdownView, normalizePath, Notice, Plugin, TFile } from "obsidian";
 import { buildEnvelope, updateEnvelope } from "./envelope";
-import { dateKey, formatOpening, Letter, LetterState, parseSealDate, shortCountdown, stateOf } from "./letters";
+import { dateKey, formatOpening, isoDay, Letter, LetterState, parseSealDate, shortCountdown, stateOf } from "./letters";
 import { ConfirmModal, LettersModal, ListedLetter, SealModal } from "./modals";
 import { DEFAULT_SETTINGS, PostmarkSettings, PostmarkSettingTab, WAX_COLOURS } from "./settings";
 
@@ -305,7 +305,7 @@ export default class PostmarkPlugin extends Plugin {
     // Suggest the current date only while it's still to come; an arrived or
     // opened letter is being resealed, so start from the default instead.
     const current = this.letters.get(file.path);
-    const suggested = current && this.stateOf(current) === "sealed" ? current.opensAt.format("YYYY-MM-DD") : null;
+    const suggested = current && this.stateOf(current) === "sealed" ? isoDay(current.opensAt) : null;
     new SealModal(this.app, file.basename, suggested, (date) => {
       void (async () => {
         delete this.opened[file.path];
@@ -315,7 +315,8 @@ export default class PostmarkPlugin extends Plugin {
         await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
           fm[this.settings.property] = date;
         });
-        new Notice(`Sealed until ${moment(date, "YYYY-MM-DD").format("LL")}.`);
+        const sealed = parseSealDate(date);
+        if (sealed) new Notice(`Sealed until ${formatOpening({ file, opensAt: sealed.at, hasTime: false })}.`);
       })();
     }).open();
   }
@@ -329,7 +330,7 @@ export default class PostmarkPlugin extends Plugin {
       "Keep it sealed",
       () => {
         void (async () => {
-          const today = moment().format("YYYY-MM-DD");
+          const today = isoDay(new Date());
           this.announced[letter.file.path] = today;
           await this.saveState();
           await this.app.fileManager.processFrontMatter(letter.file, (fm: Record<string, unknown>) => {
@@ -371,12 +372,12 @@ export default class PostmarkPlugin extends Plugin {
     const folder = this.settings.lettersFolder ? normalizePath(this.settings.lettersFolder) : "";
     if (folder && !this.app.vault.getAbstractFileByPath(folder)) await this.app.vault.createFolder(folder);
 
-    const base = `Letter written ${moment().format("YYYY-MM-DD")}`;
+    const base = `Letter written ${isoDay(new Date())}`;
     const pathFor = (n: number) => normalizePath(`${folder ? folder + "/" : ""}${base}${n > 1 ? ` (${n})` : ""}.md`);
     let n = 1;
     while (this.app.vault.getAbstractFileByPath(pathFor(n))) n++;
 
-    const file = await this.app.vault.create(pathFor(n), `Dear future me,\n\nIt's ${moment().format("LL")} as I write this.\n\n`);
+    const file = await this.app.vault.create(pathFor(n), `Dear future me,\n\nIt's ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())} as I write this.\n\n`);
     await this.app.workspace.getLeaf(false).openFile(file);
     new Notice('When the letter is finished, run "Seal this note…" to seal it.');
   }

@@ -1,5 +1,4 @@
-import { moment } from "obsidian";
-import { formatOpening, Letter, LetterState } from "./letters";
+import { formatOpening, Letter, LetterState, relativeTime, stampLines } from "./letters";
 
 export interface EnvelopeOptions {
   letter: Letter;
@@ -29,8 +28,9 @@ export function buildEnvelope(opts: EnvelopeOptions): HTMLElement {
 
   const stamp = card.createDiv({ cls: "postmark-stamp", attr: { "aria-hidden": "true" } });
   stamp.createSpan({ text: state === "sealed" ? "Opens" : "Arrived" });
-  stamp.createSpan({ cls: "postmark-stamp-day", text: letter.opensAt.format("D MMM") });
-  stamp.createSpan({ text: letter.opensAt.format("YYYY") });
+  const [day, year] = stampLines(letter.opensAt);
+  stamp.createSpan({ cls: "postmark-stamp-day", text: day });
+  stamp.createSpan({ text: year });
 
   const seal = card.createDiv({ cls: "postmark-seal" });
   const glyph = (opts.monogram || letter.file.basename.charAt(0) || "✉").slice(0, 2).toUpperCase();
@@ -72,7 +72,7 @@ function fillWhen(el: HTMLElement, letter: Letter, state: LetterState): void {
   el.empty();
   if (state === "sealed") {
     el.createSpan({ text: `Opens ${formatOpening(letter)}` });
-    el.createSpan({ cls: "postmark-countdown", text: letter.opensAt.from(moment()) });
+    el.createSpan({ cls: "postmark-countdown", text: relativeTime(letter.opensAt) });
   } else {
     el.createSpan({ text: `Sealed until ${formatOpening(letter)}` });
   }

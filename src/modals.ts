@@ -1,5 +1,5 @@
-import { App, Modal, moment, Setting, SuggestModal } from "obsidian";
-import { formatOpening, Letter, LetterState } from "./letters";
+import { App, Modal, Setting, SuggestModal } from "obsidian";
+import { formatOpening, fromToday, isoDay, Letter, LetterState, parseSealDate, relativeTime, startOfToday } from "./letters";
 
 /** Asks for the date a note should stay sealed until. */
 export class SealModal extends Modal {
@@ -7,7 +7,7 @@ export class SealModal extends Modal {
 
   constructor(app: App, private noteName: string, current: string | null, private onSeal: (date: string) => void) {
     super(app);
-    this.value = current ?? moment().add(1, "year").format("YYYY-MM-DD");
+    this.value = current ?? isoDay(fromToday(1, "year"));
   }
 
   onOpen(): void {
@@ -23,21 +23,21 @@ export class SealModal extends Modal {
       .addText((text) => {
         input = text.inputEl;
         input.type = "date";
-        input.min = moment().add(1, "day").format("YYYY-MM-DD");
+        input.min = isoDay(fromToday(1, "day"));
         text.setValue(this.value).onChange((v) => (this.value = v));
       });
 
     const presets = new Setting(contentEl).setName("Or seal it for");
-    const choices: [string, number, moment.unitOfTime.DurationConstructor][] = [
+    const choices: [string, number, "month" | "year"][] = [
       ["A month", 1, "month"],
-      ["Six months", 6, "months"],
+      ["Six months", 6, "month"],
       ["A year", 1, "year"],
-      ["Five years", 5, "years"],
+      ["Five years", 5, "year"],
     ];
     for (const [label, amount, unit] of choices) {
       presets.addButton((b) =>
         b.setButtonText(label).onClick(() => {
-          this.value = moment().add(amount, unit).format("YYYY-MM-DD");
+          this.value = isoDay(fromToday(amount, unit));
           input.value = this.value;
         }),
       );
@@ -50,14 +50,14 @@ export class SealModal extends Modal {
           .setButtonText("Seal it")
           .setCta()
           .onClick(() => {
-            const date = moment(this.value, "YYYY-MM-DD", true);
-            if (!date.isValid() || !date.isAfter(moment(), "day")) {
+            const parsed = parseSealDate(this.value);
+            if (!parsed || parsed.hasTime || parsed.at.getTime() <= startOfToday().getTime()) {
               input.addClass("postmark-invalid");
               input.focus();
               return;
             }
             this.close();
-            this.onSeal(date.format("YYYY-MM-DD"));
+            this.onSeal(isoDay(parsed.at));
           }),
       );
   }
@@ -88,7 +88,7 @@ export class ConfirmModal extends Modal {
       .addButton((b) =>
         b
           .setButtonText(this.yes)
-          .setWarning()
+          .setDestructive()
           .onClick(() => {
             this.close();
             this.onYes();
@@ -121,7 +121,7 @@ export class LettersModal extends SuggestModal<ListedLetter> {
       .filter((item) => item.letter.file.basename.toLowerCase().includes(q))
       .sort((a, b) => {
         if (a.state !== b.state) return order[a.state] - order[b.state];
-        const diff = a.letter.opensAt.valueOf() - b.letter.opensAt.valueOf();
+        const diff = a.letter.opensAt.getTime() - b.letter.opensAt.getTime();
         return a.state === "open" ? -diff : diff;
       });
   }
@@ -133,7 +133,7 @@ export class LettersModal extends SuggestModal<ListedLetter> {
     const when = formatOpening(item.letter);
     const note =
       item.state === "arrived" ? `Arrived ${when}. The seal is unbroken.` :
-      item.state === "sealed" ? `Sealed until ${when} (${item.letter.opensAt.fromNow()})` :
+      item.state === "sealed" ? `Sealed until ${when} (${relativeTime(item.letter.opensAt)})` :
       `Opened, sealed until ${when}`;
     el.createDiv({ cls: "postmark-suggestion-note", text: note });
   }

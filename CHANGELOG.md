@@ -4,6 +4,18 @@ All notable changes to Postmark are recorded here. Versions follow
 [semantic versioning](https://semver.org); each version is a git tag and a
 GitHub release.
 
+## 1.0.1
+
+### Changed
+
+- Needs Obsidian 1.13 or later. Settings now use Obsidian's declarative
+  settings, so each one turns up in the settings search.
+- Dates are handled with the browser's own date tools instead of Moment;
+  they follow your system's language.
+- The seal splits with clipping boxes rather than `clip-path`.
+- Releases carry GitHub build attestations, so anyone can check the files
+  were built from this repository.
+
 ## 1.0.0
 
 First version.

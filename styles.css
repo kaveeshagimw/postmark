@@ -128,26 +128,37 @@ body {
   position: absolute;
   left: 50%;
   top: 54%;
-  width: 5.6rem;
-  height: 5.6rem;
+  --postmark-seal-size: 5.6rem;
+  width: var(--postmark-seal-size);
+  height: var(--postmark-seal-size);
   translate: -50% -50%;
   filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35));
 }
 
+/* Each half is a box half the seal's width that hides what spills out. The
+   wax inside is drawn at full size, pinned to the half's outer edge. The
+   halves overlap by a pixel so no seam shows down the middle. */
 .postmark-seal-half {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 0.5px);
+  overflow: hidden;
 }
 
-.postmark-seal-half.is-left { clip-path: inset(0 50% 0 0); }
-.postmark-seal-half.is-right { clip-path: inset(0 0 0 50%); }
+.postmark-seal-half.is-left { left: 0; }
+.postmark-seal-half.is-right { right: 0; }
 
 .postmark-wax {
-  display: block;
-  width: 100%;
+  position: absolute;
+  top: 0;
+  width: var(--postmark-seal-size);
   height: 100%;
   overflow: visible;
 }
+
+.postmark-seal-half.is-left .postmark-wax { left: 0; }
+.postmark-seal-half.is-right .postmark-wax { right: 0; }
 
 .postmark-wax-pool { fill: var(--postmark-wax); }
 
@@ -367,17 +378,11 @@ body.postmark-no-motion .postmark-envelope {
 
 /* --- Support line at the top of the settings ------------------------------ */
 
-.postmark-support {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-block-end: 1rem;
+.setting-item.postmark-support {
+  margin-block-end: 0.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
-  font-size: var(--font-ui-small);
-  color: var(--text-muted);
 }
 
 /* Buy Me a Coffee's own yellow, so the button is recognisable. */

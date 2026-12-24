@@ -59,6 +59,13 @@ A date opens at midnight, local time. Add a time if you want one: `2027-12-24T09
 
 Postmark hides a letter. It doesn't encrypt it. The text is still in the file, so it can turn up in search results, in backlinks, and in any other app that opens your vault. Embeds and hover previews of a sealed letter come up blank. The seal is there to keep you from peeking by accident, the way an envelope does.
 
+## What Postmark reads
+
+To find your letters, Postmark looks at every note's properties, using the
+index Obsidian already keeps. It doesn't read the text of your notes. It only
+writes to a note when you seal it or open it early, and it makes no network
+requests.
+
 ## For theme authors
 
 Every colour and font comes from a few variables, so a theme can restyle the envelope without overriding any rules:
@@ -87,6 +94,8 @@ Postmark isn't in the community plugin directory yet. Until it is, you can insta
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/kaveeshagimw/postmark/releases/latest).
 2. Put them in a folder called `postmark` inside your vault's `.obsidian/plugins` folder.
 3. Reload Obsidian, then turn on Postmark under **Settings → Community plugins**.
+
+Postmark needs Obsidian 1.13 or later.
 
 ## Building
 

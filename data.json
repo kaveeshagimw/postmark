@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "property": "sealed-until",
+    "lettersFolder": "Letters",
+    "wax": "crimson",
+    "monogram": "",
+    "showInExplorer": true,
+    "notify": true,
+    "animate": true
+  },
+  "opened": {
+    "Sealed note.md": "2026-12-24"
+  },
+  "announced": {
+    "Sealed note.md": "2026-12-24"
+  }
+}

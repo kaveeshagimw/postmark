@@ -364,3 +364,35 @@ body.postmark-no-motion .postmark-envelope {
 .postmark-invalid {
   border-color: var(--text-error);
 }
+
+/* --- Support line at the top of the settings ------------------------------ */
+
+.postmark-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+/* Buy Me a Coffee's own yellow, so the button is recognisable. */
+.postmark-coffee {
+  flex-shrink: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-s);
+  background-color: #ffdd00;
+  color: #000000;
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.postmark-coffee:hover {
+  background-color: #f5d200;
+  color: #000000;
+}

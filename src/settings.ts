@@ -43,6 +43,14 @@ export class PostmarkSettingTab extends PluginSettingTab {
     containerEl.empty();
     const s = this.plugin.settings;
 
+    const support = containerEl.createDiv({ cls: "postmark-support" });
+    support.createSpan({ text: "Postmark is free and always will be. If it has made your vault a nicer place, you can support it." });
+    support.createEl("a", {
+      cls: "postmark-coffee",
+      text: "☕ Buy me a coffee",
+      href: "https://buymeacoffee.com/kaveeshaonobsidian",
+    });
+
     new Setting(containerEl)
       .setName("Seal property")
       .setDesc("The property that holds the date a note opens on. Any note with a date here is a letter.")

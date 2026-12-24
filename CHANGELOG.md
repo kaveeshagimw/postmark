@@ -4,7 +4,7 @@ All notable changes to Postmark are recorded here. Versions follow
 [semantic versioning](https://semver.org); each version is a git tag and a
 GitHub release.
 
-## Unreleased — 1.0.0
+## 1.0.0
 
 First version.
 
@@ -20,6 +20,7 @@ First version.
   letters folder.
 - **Show letters**, a searchable list of every letter, also on the ribbon.
 - Seals and countdowns in the file explorer.
+- A support link at the top of the settings.
 - Wax colours (crimson, burgundy, gold, forest green, navy, black, theme
   accent) and a monogram setting.
 - `--postmark-*` variables and data attributes for themes to style.

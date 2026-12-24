@@ -302,8 +302,11 @@ export default class PostmarkPlugin extends Plugin {
   // --- Actions -----------------------------------------------------------
 
   private seal(file: TFile): void {
+    // Suggest the current date only while it's still to come; an arrived or
+    // opened letter is being resealed, so start from the default instead.
     const current = this.letters.get(file.path);
-    new SealModal(this.app, file.basename, current ? current.opensAt.format("YYYY-MM-DD") : null, (date) => {
+    const suggested = current && this.stateOf(current) === "sealed" ? current.opensAt.format("YYYY-MM-DD") : null;
+    new SealModal(this.app, file.basename, suggested, (date) => {
       void (async () => {
         delete this.opened[file.path];
         delete this.announced[file.path];
